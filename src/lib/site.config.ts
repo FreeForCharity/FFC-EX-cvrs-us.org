@@ -197,7 +197,7 @@ export const siteConfig: SiteConfig = {
   name: 'Free For Charity',
   tagline: 'Reduce Costs, Increase Impact',
   mission:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
+    "To empower military veterans working in the construction industry to serve as trained, peer-based advocates for suicide awareness, detection, and prevention—offering a lifeline of support, understanding, and connection on job sites and within their companies. CVRS equips construction industry veterans to act as mental health liaisons within their companies. Using training resources from the VA (SAVE Training) and AGC of America, CVRS members are 'boots-on-the-ground' support for veterans struggling with mental health and suicidal thoughts.",
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
@@ -219,13 +219,7 @@ export const siteConfig: SiteConfig = {
   ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [
-    { label: 'Facebook', href: 'https://www.facebook.com/freeforcharity' },
-    { label: 'X (Twitter)', href: 'https://x.com/freeforcharity1' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/freeforcharity/' },
-    // Repo name uses underscores — the hyphenated variant 404s.
-    { label: 'GitHub', href: 'https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template' },
-  ],
+  social: [{ label: '', href: '' }],
   ein: '46-2471893',
   phone: { display: '(520) 222-8104', tel: '5202228104' },
   addresses: [
