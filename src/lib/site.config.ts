@@ -207,7 +207,7 @@ export const siteConfig: SiteConfig = {
     'A Peer-to-Peer Mental Health Program for Military Veterans in Construction click here for video :&gt; IMG_2871 To empower military veterans working in the c ...',
   url: 'https://cvrs-us.org',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'board@cvrs-us.org',
   keywords: ['CVRS'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
@@ -226,7 +226,6 @@ export const siteConfig: SiteConfig = {
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
   pending: [
-    'email',
     'phone',
     'address',
     'ein',
