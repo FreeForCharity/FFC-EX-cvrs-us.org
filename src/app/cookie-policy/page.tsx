@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { siteConfig } from '@/lib/site.config'
 import ContactDetails from '@/components/policy/ContactDetails'
@@ -11,8 +12,40 @@ export const metadata: Metadata = pageMetadata({
 })
 
 // Update this date when the policy changes
-const LAST_UPDATED = 'August 30, 2026'
+const LAST_UPDATED = 'December 14, 2026'
 
+const P = 'text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]'
+const LI = 'text-[14px] text-[#666] leading-[24px] font-[500]'
+const TD = 'py-2 pr-4 text-[#666]'
+
+function Section({ n, title }: { n: number; title: string }) {
+  return (
+    <ol className="list-decimal list-inside pb-[1em]" start={n}>
+      <li>
+        <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <strong>{title}</strong>
+        </h2>
+      </li>
+    </ol>
+  )
+}
+
+function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-[#0062cc] underline">
+      {children}
+    </a>
+  )
+}
+
+/*
+ * Written for this site as it actually runs: a static copy of the charity's
+ * own pages with the FFC footer and cookie notice added. It loads no
+ * analytics, advertising, session-recording or donation scripts (GTM_ID is
+ * empty), so the template's sections about Google Analytics, Clarity, the
+ * Meta Pixel, Google Ads, Microsoft Forms and Zeffy were removed. Revisit this
+ * page if any of those are switched on.
+ */
 export default function CookiePolicy() {
   return (
     <main id="main-content" className="pt-[140px] pb-[54px]">
@@ -21,592 +54,119 @@ export default function CookiePolicy() {
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
             <strong>Cookie Policy</strong>
           </h1>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className={P}>
             <em>Last Updated: {LAST_UPDATED}</em>
           </p>
 
-          {/* Section 1 */}
-          <ol className="list-decimal list-inside pb-[1em]">
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>What Are Cookies?</strong>
-              </h2>
-            </li>
-          </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Cookies are small text files that are placed on your device when you visit a website.
-            They are widely used to make websites work more efficiently and provide information to
-            website owners. Cookies can be &quot;persistent&quot; or &quot;session&quot; cookies.
-            Persistent cookies remain on your device after you close your browser, while session
-            cookies are deleted when you close your browser.
+          <Section n={1} title="What Are Cookies?" />
+          <p className={P}>
+            Cookies are small text files that a website places on your device. Websites can also
+            keep small amounts of information in your browser&apos;s own storage (often called local
+            storage). This policy covers both.
           </p>
 
-          {/* Section 2 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={2}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>How We Use Cookies</strong>
-              </h2>
-            </li>
-          </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            When you visit our website, we use cookies to:
+          <Section n={2} title="The Short Version" />
+          <p className={P}>
+            This website sets <strong>one cookie</strong>, which remembers whether you accepted or
+            declined the cookie notice. We do not use analytics, advertising, tracking or
+            session-recording cookies, and we do not sell or share your information for advertising.
           </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Remember your cookie consent preferences
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Understand how you use our website (in the EEA, the UK and Switzerland only after you
-              opt in — see section 3.3)
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Analyze website traffic and user behavior (in the EEA, the UK and Switzerland only
-              after you opt in — see section 3.3)
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Improve our website and user experience
-            </li>
-          </ul>
 
-          {/* Section 3 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={3}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>Types of Cookies We Use</strong>
-              </h2>
-            </li>
-          </ol>
+          <Section n={3} title="Cookies and Storage on This Site" />
 
-          {/* 3.1 Necessary Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>3.1 Necessary Cookies (Always Active)</strong>
+          <p className={P}>
+            <strong>3.1 Necessary Cookie (Always Active)</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies are essential for the website to function properly. They enable basic
-            features like storing your cookie consent preferences. These cookies do not store any
-            personally identifiable information and cannot be disabled.
+          <p className={P}>
+            This cookie stores the choice you make in the cookie notice so the notice does not
+            appear on every page. It holds no personal information.
           </p>
-          <div className="bg-gray-50 p-4 rounded-lg mb-4 overflow-x-auto">
-            <table className="w-full text-sm">
+          <div className="overflow-x-auto pb-[1em]">
+            <table className="w-full text-[14px] border-collapse">
               <thead>
-                <tr className="border-b">
-                  <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                  <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                  <th className="text-left py-2 text-[#333]">Duration</th>
+                <tr className="border-b border-[#ddd]">
+                  <th className="py-2 pr-4 text-left text-[#333]">Cookie Name</th>
+                  <th className="py-2 pr-4 text-left text-[#333]">Purpose</th>
+                  <th className="py-2 text-left text-[#333]">Duration</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b">
-                  <td className="py-2 pr-4 font-mono text-[#666]">cookie-consent</td>
-                  <td className="py-2 pr-4 text-[#666]">Stores your cookie preferences</td>
+                <tr>
+                  <td className={`${TD} font-mono`}>cookie-consent</td>
+                  <td className={TD}>Stores your cookie notice choice</td>
                   <td className="py-2 text-[#666]">12 months</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          {/* 3.2 Functional Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.2 Functional Cookies (Always Active)</strong>
+          <p className={P}>
+            <strong>3.2 Voice and Chat Assistant (ElevenLabs)</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies enable essential functionality such as donation processing and application
-            forms. They are necessary for these services to work and cannot be disabled if you wish
-            to use these features.
-          </p>
-
-          {/* Microsoft Forms */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Microsoft Forms</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              Used for our charity application form. Microsoft Forms may load additional third-party
-              services (including HubSpot) for form analytics and feedback collection. These
-              services are controlled by Microsoft.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Service</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Load Trigger</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">Microsoft Forms</td>
-                    <td className="py-2 pr-4 text-[#666]">Charity application form processing</td>
-                    <td className="py-2 text-[#666]">When application modal opened</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">
-                      HubSpot (via Microsoft Forms)
-                    </td>
-                    <td className="py-2 pr-4 text-[#666]">Form analytics and feedback</td>
-                    <td className="py-2 text-[#666]">Loaded by Microsoft Forms</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://privacy.microsoft.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://privacy.microsoft.com/
-              </a>
-            </p>
-            <p className="text-xs mt-1 text-gray-600">
-              HubSpot Privacy:{' '}
-              <a
-                href="https://legal.hubspot.com/privacy-policy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://legal.hubspot.com/privacy-policy
-              </a>
-            </p>
-          </div>
-
-          {/* Zeffy */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Zeffy Donation Platform</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              Zero-fee donation processing platform embedded on our website to accept donations.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Service</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Load Trigger</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">Zeffy</td>
-                    <td className="py-2 pr-4 text-[#666]">Donation form and payment processing</td>
-                    <td className="py-2 text-[#666]">Embedded on donation section</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://support.zeffy.com/privacy-policy-6d7zh"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://support.zeffy.com/privacy-policy-6d7zh
-              </a>
-            </p>
-          </div>
-
-          {/* 3.3 Analytics Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.3 Analytics Cookies</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies help us understand how visitors interact with our website by collecting
-            and reporting information anonymously. We use this information to improve our website
-            and user experience.
-          </p>
-          <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4">
-            <p className="text-sm text-[#333] mb-2">
-              <strong>When we ask permission first</strong>
-            </p>
-            <p className="text-sm text-[#666] mb-2">
-              Where you are decides this. In the European Economic Area, the United Kingdom and
-              Switzerland, Google Analytics sets{' '}
-              <strong>
-                no analytics or advertising cookies and collects no identifiers from your device
-              </strong>{' '}
-              until you accept. It still counts your visit in an aggregate, cookie-free way so we
-              know how many people used the site — that measurement cannot be tied back to you or to
-              your next visit.
-            </p>
-            <p className="text-sm text-[#666] mb-2">
-              Everywhere else, including the United States, the cookies listed below are set from
-              your first page view without requiring your prior opt-in, because no law there
-              requires us to ask first. The cookie banner is still shown, and declining turns them
-              off. Advertising data is also shared with Google in those regions to measure our
-              Google Ad Grants search ads — you can stop that with the{' '}
-              <strong>Do Not Sell or Share My Personal Information</strong> link in our footer or by
-              sending a Global Privacy Control signal. Wherever you are, you can turn analytics off
-              at any time using the Cookie Preferences link in our footer, and we will delete the
-              cookies listed below when you do.
-            </p>
-            <p className="text-sm text-[#666]">
-              <strong>Microsoft Clarity is different.</strong> It records how visitors move through
-              pages, so it runs <strong>only if you explicitly accept</strong> analytics cookies —
-              everywhere in the world, not just in Europe. Declining, or simply not answering the
-              banner, keeps it off.
-            </p>
-          </div>
-
-          {/* Google Analytics */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Google Analytics</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              Google Analytics is a web analytics service offered by Google that tracks and reports
-              website traffic. We use Google Analytics to understand how users interact with our
-              website.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_ga</td>
-                    <td className="py-2 pr-4 text-[#666]">Distinguishes unique users</td>
-                    <td className="py-2 text-[#666]">2 years</td>
-                  </tr>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_ga_*</td>
-                    <td className="py-2 pr-4 text-[#666]">Maintains session state</td>
-                    <td className="py-2 text-[#666]">2 years</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">_gid</td>
-                    <td className="py-2 pr-4 text-[#666]">Distinguishes users</td>
-                    <td className="py-2 text-[#666]">24 hours</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://policies.google.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://policies.google.com/privacy
-              </a>
-            </p>
-          </div>
-
-          {/* Microsoft Clarity */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Microsoft Clarity</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              Microsoft Clarity is a user behavior analytics tool that helps us understand how users
-              interact with our website through session recordings and heatmaps.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_clck</td>
-                    <td className="py-2 pr-4 text-[#666]">Persists Clarity User ID</td>
-                    <td className="py-2 text-[#666]">1 year</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">_clsk</td>
-                    <td className="py-2 pr-4 text-[#666]">Session cookie</td>
-                    <td className="py-2 text-[#666]">1 day</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://privacy.microsoft.com/en-us/privacystatement"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://privacy.microsoft.com/privacystatement
-              </a>
-            </p>
-          </div>
-
-          {/* 3.4 Marketing Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.4 Marketing Cookies (Requires Consent)</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies are used to track visitors across websites. The intention is to display
-            ads that are relevant and engaging for users and thereby more valuable for publishers
-            and advertisers.
+          <p className={P}>
+            Some pages include &ldquo;Cav&rdquo;, a voice and chat assistant provided by ElevenLabs.
+            Its program is downloaded from unpkg.com when the page opens. If you start a
+            conversation, ElevenLabs receives what you say or type and may store information in your
+            browser to keep the conversation working. The assistant is not a crisis service: if you
+            or someone you know is in crisis, dial 988 and press 1 for the Veterans Crisis Line. See
+            the <Ext href="https://elevenlabs.io/privacy-policy">ElevenLabs Privacy Policy</Ext>.
           </p>
 
-          {/* Meta Pixel */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Meta Pixel (Facebook Pixel)</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              The Meta Pixel is an analytics tool that helps us measure the effectiveness of
-              advertising by understanding the actions people take on our website.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_fbp</td>
-                    <td className="py-2 pr-4 text-[#666]">Tracks user behavior for advertising</td>
-                    <td className="py-2 text-[#666]">3 months</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">fr</td>
-                    <td className="py-2 pr-4 text-[#666]">Enables ad delivery and targeting</td>
-                    <td className="py-2 text-[#666]">3 months</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://www.facebook.com/privacy/policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://www.facebook.com/privacy/policy/
-              </a>
-            </p>
-          </div>
-
-          {/* Google Ads / Ad Grants conversion tracking */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">
-              Google Ads conversion tracking (Ad Grants)
-            </h4>
-            <p className="text-sm mb-2 text-[#666]">
-              This site advertises through Google Ad Grants, which gives nonprofits free search
-              advertising. Keeping that grant requires us to measure which ads lead to a donation or
-              a volunteer sign-up, so where advertising storage is permitted Google may set the
-              cookies below. They are advertising cookies, not analytics: the{' '}
-              <em>Do Not Sell or Share My Personal Information</em> link in our footer, and a
-              browser sending Global Privacy Control, both stop them being set and delete the ones
-              already on your device.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_gcl_au</td>
-                    <td className="py-2 pr-4 text-[#666]">
-                      Links an ad click to a later action on this site
-                    </td>
-                    <td className="py-2 text-[#666]">3 months</td>
-                  </tr>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_gcl_aw, _gcl_dc, _gcl_gb</td>
-                    <td className="py-2 pr-4 text-[#666]">
-                      Records which kind of ad click brought you here; which one is set depends on
-                      the ad
-                    </td>
-                    <td className="py-2 text-[#666]">90 days</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">_gac_&lt;property-id&gt;</td>
-                    <td className="py-2 pr-4 text-[#666]">
-                      Carries ad-click details to our analytics property so a conversion can be
-                      credited
-                    </td>
-                    <td className="py-2 text-[#666]">90 days</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              We do <strong>not</strong> enable personalized or remarketing advertising. Ad Grants
-              accounts cannot use it, and we leave that signal switched off.
-            </p>
-          </div>
-
-          {/* Section 4 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={4}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>How to Manage Cookies</strong>
-              </h2>
-            </li>
-          </ol>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            You have several options for managing cookies:
+          <p className={P}>
+            <strong>3.3 Images from Other Websites</strong>
+          </p>
+          <p className={P}>
+            A few images, such as sponsor logos, are loaded directly from other websites, including
+            Google (gstatic.com), LinkedIn (licdn.com) and a sponsor&apos;s image service. Those
+            websites receive your IP address and browser details when the image loads, under their
+            own policies. This site does not ask them to set cookies.
           </p>
 
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>4.1 Cookie Consent Banner</strong>
+          <Section n={4} title="How to Manage Cookies" />
+          <p className={P}>
+            <strong>4.1 The Cookie Notice</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            When you first visit our website, you&apos;ll see a cookie consent banner. You can:
+          <p className={P}>
+            When you first visit, a notice lets you <strong>Accept</strong> or{' '}
+            <strong>Decline</strong>. Either way, only the necessary cookie above is set, because
+            this site has no optional cookies. You can reopen the notice at any time with the{' '}
+            <strong>Cookie settings</strong> link in the footer.
           </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Accept All:</strong> Allow all cookies including analytics and marketing
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Decline All:</strong> Only essential cookies will be used
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Customize:</strong> Choose which types of cookies you want to allow
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
+          <p className={P}>
             <strong>4.2 Browser Settings</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Most web browsers allow you to control cookies through their settings. You can
-            typically:
-          </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              View what cookies are stored and delete them individually
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Block third-party cookies
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Block all cookies from specific websites
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Block all cookies from being set
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Delete all cookies when you close your browser
-            </li>
+          <p className={P}>Most web browsers let you:</p>
+          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
+            <li className={LI}>See the cookies and site data stored, and delete them</li>
+            <li className={LI}>Block third-party cookies</li>
+            <li className={LI}>Block cookies from specific websites, or all cookies</li>
+            <li className={LI}>Delete all cookies when you close the browser</li>
           </ul>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Please note that if you block all cookies, you may not be able to use all features of
-            our website.
+          <p className={P}>
+            If you block all cookies, the cookie notice will appear on every page you visit.
           </p>
 
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>4.3 Opt-Out Links</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            You can opt out of specific third-party cookies:
-          </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Google Analytics:</strong>{' '}
-              <a
-                href="https://tools.google.com/dlpage/gaoptout"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                Google Analytics Opt-out Browser Add-on
-              </a>
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Meta (Facebook):</strong>{' '}
-              <a
-                href="https://www.facebook.com/settings/?tab=ads"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                Facebook Ad Settings
-              </a>
-            </li>
-          </ul>
-
-          {/* Section 5 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={5}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>Do Not Track and Global Privacy Control</strong>
-              </h2>
-            </li>
-          </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            This site reads the Global Privacy Control (GPC) signal and treats it as an opt-out of
-            advertising data sharing. The check runs before any Google tag loads, so a browser
-            sending GPC has no new advertising cookie set, and any left on your device by an earlier
-            visit are deleted when the page&apos;s consent code runs. We do share advertising data
-            with Google to measure our Google Ad Grants search ads, which California law may treat
-            as &ldquo;sharing&rdquo; for cross-context behavioral advertising, so there is a real
-            opt-out to exercise — GPC exercises it automatically, and so does the{' '}
-            <strong>Do Not Sell or Share My Personal Information</strong> link in the footer. Do Not
-            Track (DNT) is a separate, deprecated signal with no agreed meaning, and we do not act
-            on it. GPC opts you out of sale and sharing, not of basic analytics: outside the EEA,
-            the UK and Switzerland analytics cookies are set automatically, and you can turn them
-            off at any time via the Cookie Preferences link in the footer — we delete the cookies
-            this site set when you do. Session recording (Microsoft Clarity) and marketing tags
-            (Meta Pixel) load only after your explicit opt-in, everywhere in the world.
+          <Section n={5} title="Do Not Track and Global Privacy Control" />
+          <p className={P}>
+            Because this site does not sell or share personal information for advertising, there is
+            nothing for a Global Privacy Control (GPC) or Do Not Track signal to switch off. Your
+            browser may still send them, and doing so does not change how the site works for you.
           </p>
 
-          {/* Section 6 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={6}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>Updates to This Cookie Policy</strong>
-              </h2>
-            </li>
-          </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We may update this Cookie Policy from time to time to reflect changes in our practices
-            or for other operational, legal, or regulatory reasons. Please review this policy
-            periodically for changes.
+          <Section n={6} title="Updates to This Cookie Policy" />
+          <p className={P}>
+            We will update this policy if we add a service that uses cookies or browser storage, and
+            change the date at the top of the page when we do.
           </p>
 
-          {/* Section 7 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={7}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>Contact Us</strong>
-              </h2>
-            </li>
-          </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            If you have questions about our use of cookies, please contact us:
-          </p>
+          <Section n={7} title="Contact Us" />
+          <p className={P}>If you have questions about our use of cookies, please contact us:</p>
           <ContactDetails />
 
-          {/* Section 8 */}
-          <ol className="list-decimal list-inside pb-[1em]" start={8}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
-                <strong>More Information</strong>
-              </h2>
-            </li>
-          </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            For more information about how we handle your personal data, please see our{' '}
-            <Link href="/privacy-policy" className="text-blue-600 underline">
+          <Section n={8} title="More Information" />
+          <p className={P}>
+            For more about how we handle your personal data, please see our{' '}
+            <Link href="/privacy-policy" className="text-[#0062cc] underline">
               Privacy Policy
             </Link>
             .
