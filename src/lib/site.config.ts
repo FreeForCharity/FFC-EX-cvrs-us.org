@@ -204,7 +204,7 @@ export const siteConfig: SiteConfig = {
   description:
     'To empower military veterans working in the construction industry to serve as trained, peer-based advocates for suicide awareness, detection, and prevention, offering a lifeline of support, understanding, and connection on job sites and within their companies.',
   shortDescription: 'A peer-to-peer mental health program for military veterans in construction.',
-  url: 'https://cvrs-us.org',
+  url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: 'board@cvrs-us.org',
   keywords: ['CVRS'],
