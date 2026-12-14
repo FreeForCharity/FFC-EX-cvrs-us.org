@@ -195,16 +195,15 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'CVRS',
-  tagline: 'CVRS',
+  tagline: 'Construction Veterans Reducing Suicide',
   mission:
-    'A Peer-to-Peer Mental Health Program for Military Veterans in Construction click here for video :&gt; IMG_2871 To empower military veterans working in the c ...',
+    'To empower military veterans working in the construction industry to serve as trained, peer-based advocates for suicide awareness, detection, and prevention, offering a lifeline of support, understanding, and connection on job sites and within their companies.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'A Peer-to-Peer Mental Health Program for Military Veterans in Construction click here for video :&gt; IMG_2871 To empower military veterans working in the c ...',
-  shortDescription:
-    'A Peer-to-Peer Mental Health Program for Military Veterans in Construction click here for video :&gt; IMG_2871 To empower military veterans working in the c ...',
+    'To empower military veterans working in the construction industry to serve as trained, peer-based advocates for suicide awareness, detection, and prevention, offering a lifeline of support, understanding, and connection on job sites and within their companies.',
+  shortDescription: 'A peer-to-peer mental health program for military veterans in construction.',
   url: 'https://cvrs-us.org',
   twitterHandle: '',
   contactEmail: 'board@cvrs-us.org',
@@ -212,10 +211,10 @@ export const siteConfig: SiteConfig = {
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
-  ein: '',
+  ein: '39-3308813',
   phone: { display: '', tel: '' },
   addresses: [],
-  taxStatusLabel: '',
+  taxStatusLabel: 'a US 501(c)(3) nonprofit',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
@@ -225,16 +224,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['phone', 'address', 'guidestar', 'social', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {

@@ -246,7 +246,48 @@ export function wrapPolicyPages(outDir) {
       if (!done.includes(route)) done.push(route);
     }
   }
+  // The 404 page is served for ANY missing path, at any depth, so the shell's
+  // document-relative URLs cannot be lifted by a fixed depth: make them
+  // root-absolute under the Pages basePath instead. Without this the 404 page
+  // is the template's, with "Awaiting information" placeholders in its footer.
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').trim().replace(/\/+$/, '');
+  for (const p of [join(outDir, '404.html'), join(outDir, '404', 'index.html')]) {
+    if (!existsSync(p)) continue;
+    const page = readFileSync(p, 'utf8');
+    if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) continue;
+    const wrapped = wrapPolicyPage(absolutizeRelativeUrls(shell, basePath), page, null, 0);
+    if (!wrapped) continue;
+    writeFileSync(p, wrapped);
+    if (!done.includes('404')) done.push('404');
+  }
   return done;
+}
+
+/** Turn the home page's document-relative URLs into `${basePath}/...` root URLs. */
+export function absolutizeRelativeUrls(html, basePath = '') {
+  const abs = (url) => {
+    const u = url.trim();
+    if (!u || /^(?:[a-z][a-z0-9+.-]*:|\/|#|\?|\{)/i.test(u)) return url;
+    return `${basePath}/${u.replace(/^(?:\.\/)+/, '')}`;
+  };
+  return String(html)
+    .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${abs(v)}${q}`)
+    .replace(
+      SRCSET_ATTRS,
+      (m, a, q, v) =>
+        `${a}${q}${v
+          .split(',')
+          .map((c) => c.replace(/^(\s*)(\S+)/, (x, sp, url) => sp + abs(url)))
+          .join(',')}${q}`,
+    )
+    .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, css, z) =>
+      a +
+      css.replace(
+        /(?<![\w$.-])(url\(\s*)("|'|&quot;|&#39;|&#x27;)?((?:(?!&quot;|&#39;|&#x27;)[^"')])+?)\2?(\s*\))/gi,
+        (mm, b, q = '', v, e) => `${b}${q}${abs(v)}${q}${e}`,
+      ) +
+      z,
+    );
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
