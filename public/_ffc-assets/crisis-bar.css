@@ -1,0 +1,119 @@
+/* Veterans Crisis Line and peer support bar. Markup: scripts/add-crisis-bar.py */
+#top-header #crisis-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+  box-sizing: border-box;
+  padding: 7px 16px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: none;
+}
+#top-header #crisis-bar p,
+#top-header #crisis-bar ul,
+#top-header #crisis-bar li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: inherit;
+}
+#top-header #crisis-bar strong {
+  margin-right: 6px;
+  font-weight: 700;
+}
+#top-header #crisis-bar .crisis-bar-ways {
+  display: flex;
+  gap: 8px;
+}
+#top-header #crisis-bar a {
+  color: #ffd600;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-transform: none;
+}
+#top-header #crisis-bar .crisis-bar-ways a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #ffd600;
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#top-header #crisis-bar .crisis-bar-ways a:hover {
+  background: #fff;
+  text-decoration: underline;
+}
+#top-header #crisis-bar a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 980px) {
+  #top-header #crisis-bar .crisis-bar-ways a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 600px) {
+  #top-header #crisis-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  #top-header #crisis-bar strong {
+    display: block;
+    margin: 0;
+    font-size: 17px;
+  }
+  #top-header #crisis-bar .crisis-bar-ways {
+    flex-wrap: wrap;
+  }
+  #top-header #crisis-bar .crisis-bar-ways li {
+    flex: 1 1 0;
+  }
+  #top-header #crisis-bar .crisis-bar-ways li:first-child {
+    flex-basis: 100%;
+  }
+  #top-header #crisis-bar .crisis-bar-ways a {
+    padding: 4px;
+  }
+}
+/* Where the menu and page start until the theme's script has measured the header. */
+body.et_fixed_nav.et_show_nav.et_secondary_nav_enabled {
+  --crisis-bar-strip: 84px;
+  --crisis-bar-menu: 114px;
+}
+body.et_fixed_nav.et_show_nav.et_secondary_nav_enabled #main-header {
+  top: var(--crisis-bar-strip);
+}
+body.et_fixed_nav.et_show_nav.et_secondary_nav_enabled #page-container {
+  padding-top: calc(var(--crisis-bar-strip) + var(--crisis-bar-menu));
+}
+@media (max-width: 1260px) {
+  body.et_fixed_nav.et_show_nav.et_secondary_nav_enabled {
+    --crisis-bar-strip: 108px;
+  }
+}
+@media (max-width: 980px) {
+  body.et_fixed_nav.et_show_nav.et_secondary_nav_enabled {
+    --crisis-bar-strip: 144px;
+    --crisis-bar-menu: 80px;
+  }
+}
+@media (max-width: 600px) {
+  body.et_fixed_nav.et_show_nav.et_secondary_nav_enabled {
+    --crisis-bar-strip: 246px;
+  }
+}

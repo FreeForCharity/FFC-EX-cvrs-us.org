@@ -27,6 +27,10 @@ English to an AI assistant, check the preview, and approve it.
 4. **Look up common changes.** The [common edits cookbook](https://ffcadmin.org/site-owner/common-edits/) shows how to update
    contact details, add an event, or swap a photo.
 
+The Veterans Crisis Line and peer support bar at the top of every page is written once, in
+`scripts/add-crisis-bar.py`. Ask your assistant to change it there and run the script, so every page
+stays the same. Its style is in `public/_ffc-assets/crisis-bar.css`.
+
 The optional FFC helper skills give your assistant FFC's rules and steps:
 
 - Claude: <https://github.com/FreeForCharity/FFC-IN-Claude-Plugins>
