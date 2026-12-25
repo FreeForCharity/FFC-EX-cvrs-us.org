@@ -180,6 +180,21 @@ function titleOf(html) {
  * Returns null when either page lacks a usable region, so the caller keeps
  * the original page rather than shipping a broken one.
  */
+const CURRENT_MENU_CLASS =
+  /^(?:current-menu-item|current_page_item|current-menu-ancestor|current-menu-parent|current_page_ancestor|current_page_parent)$/;
+
+/**
+ * The shell is the home page, so its menu marks "Home" as the current page.
+ * On a wrapped policy or 404 page no menu item is current: drop those classes
+ * from class attributes (not from CSS, which only styles them).
+ */
+export function dropCurrentMenuClasses(html) {
+  return String(html).replace(/(\sclass=)(["'])([^"']*)\2/gi, (m, a, q, v) => {
+    const kept = v.split(/\s+/).filter((c) => c && !CURRENT_MENU_CLASS.test(c));
+    return kept.length === v.split(/\s+/).filter(Boolean).length ? m : `${a}${q}${kept.join(' ')}${q}`;
+  });
+}
+
 export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   const shell = String(shellHtml);
   const body = policyBody(policyHtml);
@@ -207,6 +222,7 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     out,
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\b[^>]*>/gi,
   );
+  out = dropCurrentMenuClasses(out);
   if (route) {
     out = out.replace(
       /<\/title>/i,
