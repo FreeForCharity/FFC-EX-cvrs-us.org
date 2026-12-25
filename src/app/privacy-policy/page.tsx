@@ -138,10 +138,10 @@ export default function PrivacyPolicy() {
             <strong>3.4. Content Loaded from Other Websites</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            A few images (such as sponsor logos) load from Google, LinkedIn and a sponsor&apos;s
-            image service, and the assistant&apos;s program loads from unpkg.com. Those services
-            receive your IP address and browser details when your browser fetches them, and handle
-            that under their own privacy policies.
+            The assistant&apos;s program and its picture load from unpkg.com, ElevenLabs and
+            Google&apos;s file storage when a page opens. Those services receive your IP address and
+            browser details when your browser fetches them, and handle that under their own privacy
+            policies. The pictures and videos on this site are stored with the site itself.
           </p>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
