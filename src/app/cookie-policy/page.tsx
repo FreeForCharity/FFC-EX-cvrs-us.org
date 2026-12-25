@@ -112,16 +112,6 @@ export default function CookiePolicy() {
             the <Ext href="https://elevenlabs.io/privacy-policy">ElevenLabs Privacy Policy</Ext>.
           </p>
 
-          <p className={P}>
-            <strong>3.3 Images from Other Websites</strong>
-          </p>
-          <p className={P}>
-            A few images, such as sponsor logos, are loaded directly from other websites, including
-            Google (gstatic.com), LinkedIn (licdn.com) and a sponsor&apos;s image service. Those
-            websites receive your IP address and browser details when the image loads, under their
-            own policies. This site does not ask them to set cookies.
-          </p>
-
           <Section n={4} title="How to Manage Cookies" />
           <p className={P}>
             <strong>4.1 The Cookie Notice</strong>
